@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { DEFAULT_PWA_ICON_ID, getPwaIconOption } from "@/lib/pwa-icons";
 import { PwaRegister } from "@/components/pwa-register";
+import { PwaIconManager } from "@/components/pwa-icon-manager";
 import { ViewportHeightFix } from "@/components/viewport-height-fix";
+
+const defaultIcon = getPwaIconOption(DEFAULT_PWA_ICON_ID);
 
 export const metadata: Metadata = {
   title: {
@@ -9,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | SMI Messenger"
   },
   description: "Realtime SaaS messenger powered by Next.js and Supabase.",
-  manifest: "/manifest.json",
+  manifest: `/api/manifest?icon=${DEFAULT_PWA_ICON_ID}`,
   applicationName: "SMI Messenger",
   appleWebApp: {
     capable: true,
@@ -18,10 +22,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icons/icon.svg", type: "image/svg+xml" }
+      { url: defaultIcon.icon192, sizes: "192x192", type: "image/png" }
     ],
     apple: [
-      { url: "/icons/apple-touch-icon.svg", type: "image/svg+xml" }
+      { url: defaultIcon.apple180, sizes: "180x180", type: "image/png" }
     ]
   },
   formatDetection: {
@@ -56,6 +60,7 @@ export default function RootLayout({
       </head>
       <body>
         <ViewportHeightFix />
+        <PwaIconManager />
         <PwaRegister />
         {children}
       </body>
